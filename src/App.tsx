@@ -6,7 +6,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
-import Portfolio from './pages/Portfolio';
+import Clients from './pages/Clients';
 import Estimate from './pages/Estimate';
 import Contact from './pages/Contact';
 import { Privacy, Terms } from './pages/Legal';
@@ -31,7 +31,8 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/clients" element={<Clients />} />
+            <Route path="/portfolio" element={<Clients />} />
             <Route path="/estimate" element={<Estimate />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />

@@ -14,9 +14,9 @@ import {
   Shield,
   Layers,
   BadgeDollarSign,
-  ExternalLink,
+  Building2,
 } from 'lucide-react';
-import { PROJECTS, TECH_STACK } from '../data/siteData';
+import { COMPANIES, TECH_STACK } from '../data/siteData';
 
 const CORE_SERVICES = [
   {
@@ -82,12 +82,6 @@ const SUCCESS_FEATURES = [
 
 export default function Home() {
   const [activeService, setActiveService] = useState(0);
-  const [activeCategory, setActiveCategory] = useState<'All' | 'Web' | 'Web App' | 'Mobile' | 'AI'>('All');
-
-  const filteredProjects =
-    activeCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCategory);
 
   const CurrentIcon = CORE_SERVICES[activeService].icon;
 
@@ -349,111 +343,46 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Selected Work */}
+      {/* Trusted Companies */}
       <section className="section-padding relative z-10">
         <div className="container-custom">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <div className="badge-orange mb-4">Our Selected Work</div>
+              <div className="badge-orange mb-4">
+                <Building2 className="w-3.5 h-3.5" />
+                Trusted Partners
+              </div>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
-                Projects That <span className="gradient-text">Define Excellence</span>
+                Companies That <span className="gradient-text">Trust Us</span>
               </h2>
             </div>
-            <Link to="/portfolio" className="btn-outline">
-              View All Case Studies
+            <Link to="/clients" className="btn-outline">
+              View All Clients
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap gap-3 mb-10">
-            {(['All', 'Web', 'Web App', 'Mobile', 'AI'] as const).map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
-                  activeCategory === cat
-                    ? 'bg-primary text-white shadow-lg shadow-primary/25'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900'
-                }`}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {COMPANIES.map((company) => (
+              <div
+                key={company.id}
+                className="group rounded-3xl glass border border-slate-200 p-6 sm:p-7 flex flex-col items-start hover:border-primary/40 transition-all"
               >
-                {cat}
-              </button>
+                <div
+                  className={`w-14 h-14 rounded-2xl border flex items-center justify-center font-display font-black text-xl tracking-tight mb-5 group-hover:scale-105 transition-transform ${company.accentBg} ${company.accentText}`}
+                >
+                  {company.monogram}
+                </div>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+                  {company.industry}
+                </span>
+                <h3 className="font-display font-bold text-xl text-slate-900 mb-1.5">
+                  {company.name}
+                </h3>
+                <p className="text-sm text-slate-600">{company.tagline}</p>
+              </div>
             ))}
           </div>
-
-          {filteredProjects.length === 0 ? (
-            <div className="rounded-3xl glass p-12 text-center text-slate-600">
-              No projects in this category yet — check out All projects or contact us for custom mobile builds.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredProjects.map((project) => (
-                <div
-                  key={project.id}
-                  className="group rounded-3xl glass border border-slate-200 overflow-hidden flex flex-col hover:border-primary/40 transition-all"
-                >
-                  <div className="relative h-56 overflow-hidden bg-slate-100">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                    <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 text-xs font-semibold text-slate-900">
-                        {project.category}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-600"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <h3 className="font-display font-bold text-2xl text-slate-900 mb-4">
-                      {project.title}
-                    </h3>
-
-                    <div className="space-y-3 text-sm mb-6 flex-1">
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                        <span className="text-xs font-bold uppercase tracking-wider text-primary block mb-1">
-                          The Problem
-                        </span>
-                        <p className="text-slate-600">{project.problem}</p>
-                      </div>
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-1">
-                          The Solution
-                        </span>
-                        <p className="text-slate-600">{project.solution}</p>
-                      </div>
-                    </div>
-
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-dark transition-colors"
-                    >
-                      View Project
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 

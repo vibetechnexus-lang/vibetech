@@ -100,8 +100,8 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/portfolio" className="hover:text-primary transition-colors">
-                    Portfolio
+                  <Link to="/clients" className="hover:text-primary transition-colors">
+                    Clients
                   </Link>
                 </li>
                 <li>

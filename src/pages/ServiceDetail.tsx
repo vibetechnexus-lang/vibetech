@@ -32,8 +32,8 @@ export default function ServiceDetail() {
                 Get Started
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link to="/portfolio" className="btn-outline">
-                View Our Work
+              <Link to="/clients" className="btn-outline">
+                Our Clients
               </Link>
             </div>
           </motion.div>

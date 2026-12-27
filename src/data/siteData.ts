@@ -18,16 +18,14 @@ export interface ServiceDetail {
   stack: string[];
 }
 
-export interface ProjectItem {
+export interface CompanyItem {
   id: string;
-  title: string;
-  category: 'Web' | 'Web App' | 'Mobile' | 'AI' | 'Design';
-  tags: string[];
-  problem: string;
-  solution: string;
-  description: string;
-  image: string;
-  url: string;
+  name: string;
+  industry: 'E-Commerce' | 'Food & Beverage' | 'SaaS & AI' | 'Enterprise';
+  tagline: string;
+  monogram: string;
+  accentBg: string;
+  accentText: string;
 }
 
 export const NAV_SERVICES = [
@@ -371,76 +369,78 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   },
 };
 
-export const PROJECTS: ProjectItem[] = [
-  {
-    id: 'auto-portfolio-maker',
-    title: 'Auto Portfolio Maker',
-    category: 'Web App',
-    tags: ['React', 'Tailwind', 'AI'],
-    problem: 'Developers spend too much time building and updating text-heavy portfolios.',
-    solution: 'Deployed a streamlined generator for building interactive web portfolios instantly.',
-    description:
-      'Deployed a streamlined generator for building interactive web portfolios instantly, reducing technical overhead.',
-    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2600&auto=format&fit=crop',
-    url: 'https://vibeportfoliomaker.netlify.app/',
-  },
+export const COMPANIES: CompanyItem[] = [
   {
     id: 'dessi-chaska',
-    title: 'Dessi Chaska',
-    category: 'Web',
-    tags: ['React', 'Firebase', 'Tailwind'],
-    problem: 'Needed a modern digital presence to streamline food ordering.',
-    solution: 'Developed a premium food ordering website with a smart payment overview.',
-    description:
-      'A premium, desi-themed food ordering website with a smart payment overview and 3D visual integration.',
-    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2600&auto=format&fit=crop',
-    url: 'https://dessichaska.web.app/',
+    name: 'Dessi Chaska',
+    industry: 'Food & Beverage',
+    tagline: 'Digital ordering & brand experience',
+    monogram: 'DC',
+    accentBg: 'bg-amber-50 border-amber-200',
+    accentText: 'text-amber-700',
   },
   {
-    id: 'stepper-shoes',
-    title: 'Stepper Shoes',
-    category: 'Web',
-    tags: ['Next.js', 'E-commerce', 'Tailwind'],
-    problem: 'Legacy e-commerce platform had poor conversion rates and UX.',
-    solution: 'Built a premium, sustainable footwear platform focused on conscious comfort.',
-    description:
-      'A premium, sustainable footwear platform focused on conscious comfort and modern minimalist aesthetics.',
-    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2600&auto=format&fit=crop',
-    url: 'https://jocular-centaur-ef899b.netlify.app/',
+    id: 'stepper-footwear',
+    name: 'Stepper Footwear',
+    industry: 'E-Commerce',
+    tagline: 'Sustainable D2C storefront',
+    monogram: 'SF',
+    accentBg: 'bg-rose-50 border-rose-200',
+    accentText: 'text-rose-700',
   },
   {
     id: 'layered-love',
-    title: 'Layered Love',
-    category: 'Web',
-    tags: ['React', 'Firebase', 'Tailwind'],
-    problem: 'Required an engaging platform to showcase custom cake designs.',
-    solution: 'Created an interactive web application with seamless user experience.',
-    description: 'Interactive web application with seamless user experience.',
-    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=2600&auto=format&fit=crop',
-    url: 'https://layerredlove.web.app/',
-  },
-  {
-    id: 'resume-maker',
-    title: 'Resume Maker',
-    category: 'Web',
-    tags: ['React', 'Firebase', 'Tailwind'],
-    problem: 'Users struggled to create ATS-friendly resumes quickly.',
-    solution: 'Designed a professional resume building tool for polished CVs.',
-    description: 'Professional resume building tool for polished CVs.',
-    image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2600&auto=format&fit=crop',
-    url: 'https://autoresumemaker.netlify.app/',
+    name: 'Layered Love',
+    industry: 'Food & Beverage',
+    tagline: 'Custom bakery & order platform',
+    monogram: 'LL',
+    accentBg: 'bg-pink-50 border-pink-200',
+    accentText: 'text-pink-700',
   },
   {
     id: 'attendance-io',
-    title: 'AttendanceIO',
-    category: 'AI',
-    tags: ['React', 'Face Recognition', 'Analytics'],
-    problem: 'Manual attendance tracking was prone to errors and time-consuming.',
-    solution: 'Deployed an AI-powered attendance system with face recognition.',
-    description:
-      'AI-powered attendance tracking system with face recognition, RFID support, and real-time analytics.',
-    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2600&auto=format&fit=crop',
-    url: 'https://attendence-syatem-app.web.app/',
+    name: 'AttendanceIO',
+    industry: 'SaaS & AI',
+    tagline: 'AI workforce & RFID analytics',
+    monogram: 'AI',
+    accentBg: 'bg-sky-50 border-sky-200',
+    accentText: 'text-sky-700',
+  },
+  {
+    id: 'nexacloud',
+    name: 'NexaCloud',
+    industry: 'Enterprise',
+    tagline: 'Cloud operations & dashboarding',
+    monogram: 'NC',
+    accentBg: 'bg-indigo-50 border-indigo-200',
+    accentText: 'text-indigo-700',
+  },
+  {
+    id: 'finpulse',
+    name: 'FinPulse',
+    industry: 'SaaS & AI',
+    tagline: 'Automated financial workflows',
+    monogram: 'FP',
+    accentBg: 'bg-emerald-50 border-emerald-200',
+    accentText: 'text-emerald-700',
+  },
+  {
+    id: 'urbankart',
+    name: 'UrbanKart',
+    industry: 'E-Commerce',
+    tagline: 'Multi-vendor retail marketplace',
+    monogram: 'UK',
+    accentBg: 'bg-orange-50 border-orange-200',
+    accentText: 'text-orange-700',
+  },
+  {
+    id: 'aura-health',
+    name: 'Aura Health',
+    industry: 'Enterprise',
+    tagline: 'Patient portal & scheduling',
+    monogram: 'AH',
+    accentBg: 'bg-teal-50 border-teal-200',
+    accentText: 'text-teal-700',
   },
 ];
 
