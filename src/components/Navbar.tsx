@@ -105,14 +105,14 @@ export default function Navbar() {
             </div>
 
             <Link
-              to="/clients"
+              to="/portfolio"
               className={`text-sm font-medium transition-colors ${
-                isActive('/clients') || isActive('/portfolio')
+                isActive('/portfolio')
                   ? 'text-slate-900 font-semibold'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Clients
+              Portfolio
             </Link>
             <Link
               to="/estimate"
@@ -207,10 +207,10 @@ export default function Navbar() {
             )}
           </div>
           <Link
-            to="/clients"
+            to="/portfolio"
             className="block py-2 text-base font-medium text-slate-700 hover:text-primary"
           >
-            Clients
+            Portfolio
           </Link>
           <Link
             to="/estimate"

@@ -14,10 +14,9 @@ import {
   Shield,
   Layers,
   BadgeDollarSign,
-  Building2,
+  ExternalLink,
 } from 'lucide-react';
-import { COMPANIES, TECH_STACK } from '../data/siteData';
-import CompanyLogo from '../components/CompanyLogo';
+import { PROJECTS, TECH_STACK } from '../data/siteData';
 
 const CORE_SERVICES = [
   {
@@ -83,6 +82,12 @@ const SUCCESS_FEATURES = [
 
 export default function Home() {
   const [activeService, setActiveService] = useState(0);
+  const [activeCategory, setActiveCategory] = useState<'All' | 'Web' | 'Web App' | 'Mobile' | 'AI'>('All');
+
+  const filteredProjects =
+    activeCategory === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeCategory);
 
   const CurrentIcon = CORE_SERVICES[activeService].icon;
 
@@ -344,98 +349,111 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trusted Companies Showcase */}
-      <section className="section-padding relative z-10 overflow-hidden">
+      {/* Selected Work */}
+      <section className="section-padding relative z-10">
         <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="badge-orange mb-4">
-              <Building2 className="w-3.5 h-3.5" />
-              Trusted Partners
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <div className="badge-orange mb-4">Our Selected Work</div>
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
+                Projects That <span className="gradient-text">Define Excellence</span>
+              </h2>
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
-              Brands That <span className="gradient-text">Scale With Us</span>
-            </h2>
-            <p className="text-slate-600 mt-4 text-base sm:text-lg">
-              From fast-growing D2C storefronts to AI-powered platforms, ambitious companies rely on
-              our engineering.
-            </p>
+            <Link to="/portfolio" className="btn-outline">
+              View All Case Studies
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          {/* Trust Metrics Strip */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-6 max-w-3xl mx-auto mb-12">
-            <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 text-center shadow-sm">
-              <div className="font-display font-black text-2xl sm:text-3xl gradient-text">20+</div>
-              <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">
-                Partner Brands
-              </div>
-            </div>
-            <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 text-center shadow-sm">
-              <div className="font-display font-black text-2xl sm:text-3xl gradient-text">98%</div>
-              <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">
-                Retention Rate
-              </div>
-            </div>
-            <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 text-center shadow-sm">
-              <div className="font-display font-black text-2xl sm:text-3xl gradient-text">4.9★</div>
-              <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">
-                Client Rating
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Dual-Row Brand Logo Marquee */}
-        <div className="space-y-4 py-2">
-          <div className="animate-marquee gap-4">
-            {[...COMPANIES, ...COMPANIES].map((company, idx) => (
-              <div
-                key={`c1-${idx}`}
-                className="group flex items-center gap-4 px-5 py-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-primary/40 hover:shadow-md transition-all min-w-[260px]"
+          {/* Filter Pills */}
+          <div className="flex flex-wrap gap-3 mb-10">
+            {(['All', 'Web', 'Web App', 'Mobile', 'AI'] as const).map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
+                  activeCategory === cat
+                    ? 'bg-primary text-white shadow-lg shadow-primary/25'
+                    : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900'
+                }`}
               >
-                <div
-                  className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform ${company.accentBg} ${company.accentText}`}
-                >
-                  <CompanyLogo id={company.id} className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="font-display font-bold text-base text-slate-900 leading-tight">
-                    {company.name}
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">{company.industry}</div>
-                </div>
-              </div>
+                {cat}
+              </button>
             ))}
           </div>
 
-          <div className="animate-marquee-reverse gap-4">
-            {[...COMPANIES.slice().reverse(), ...COMPANIES.slice().reverse()].map(
-              (company, idx) => (
+          {filteredProjects.length === 0 ? (
+            <div className="rounded-3xl glass p-12 text-center text-slate-600">
+              No projects in this category yet — check out All projects or contact us for custom mobile builds.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredProjects.map((project) => (
                 <div
-                  key={`c2-${idx}`}
-                  className="group flex items-center gap-4 px-5 py-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-primary/40 hover:shadow-md transition-all min-w-[260px]"
+                  key={project.id}
+                  className="group rounded-3xl glass border border-slate-200 overflow-hidden flex flex-col hover:border-primary/40 transition-all"
                 >
-                  <div
-                    className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform ${company.accentBg} ${company.accentText}`}
-                  >
-                    <CompanyLogo id={company.id} className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <div className="font-display font-bold text-base text-slate-900 leading-tight">
-                      {company.name}
+                  <div className="relative h-56 overflow-hidden bg-slate-100">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                    <div className="absolute top-4 left-4">
+                      <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 text-xs font-semibold text-slate-900">
+                        {project.category}
+                      </span>
                     </div>
-                    <div className="text-xs font-medium text-primary mt-0.5">{company.impact}</div>
+                  </div>
+
+                  <div className="p-6 flex-1 flex flex-col">
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-600"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <h3 className="font-display font-bold text-2xl text-slate-900 mb-4">
+                      {project.title}
+                    </h3>
+
+                    <div className="space-y-3 text-sm mb-6 flex-1">
+                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span className="text-xs font-bold uppercase tracking-wider text-primary block mb-1">
+                          The Problem
+                        </span>
+                        <p className="text-slate-600">{project.problem}</p>
+                      </div>
+                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-1">
+                          The Solution
+                        </span>
+                        <p className="text-slate-600">{project.solution}</p>
+                      </div>
+                    </div>
+
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-dark transition-colors"
+                    >
+                      View Project
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   </div>
                 </div>
-              )
-            )}
-          </div>
-        </div>
-
-        <div className="container-custom text-center mt-10">
-          <Link to="/clients" className="btn-outline">
-            Explore All Partner Brands
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
