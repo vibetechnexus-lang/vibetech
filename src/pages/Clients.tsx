@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Building2 } from 'lucide-react';
+import { ArrowRight, Building2, Sparkles } from 'lucide-react';
 import { COMPANIES } from '../data/siteData';
+import CompanyLogo from '../components/CompanyLogo';
 
 const INDUSTRIES = ['All', 'E-Commerce', 'Food & Beverage', 'SaaS & AI', 'Enterprise'] as const;
 
@@ -24,14 +25,14 @@ export default function Clients() {
           >
             <div className="badge-orange mb-6">
               <Building2 className="w-3.5 h-3.5" />
-              Trusted Companies
+              Trusted Partners
             </div>
             <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-slate-900 mb-6">
-              Brands That <span className="gradient-text">Trust Us</span>
+              Brands That <span className="gradient-text">Scale With Us</span>
             </h1>
             <p className="text-lg sm:text-xl text-slate-600 leading-relaxed">
-              We partner with ambitious startups and growing enterprises across industries to build
-              reliable digital products.
+              We partner with ambitious startups and growing enterprises across industries to craft
+              high-impact digital products.
             </p>
           </motion.div>
 
@@ -61,15 +62,21 @@ export default function Clients() {
             {filtered.map((company) => (
               <div
                 key={company.id}
-                className="rounded-3xl glass border border-slate-200 p-7 flex flex-col items-start hover:border-primary/40 transition-all group"
+                className="relative rounded-3xl glass border border-slate-200 p-7 flex flex-col items-start hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 group overflow-hidden"
               >
-                <div
-                  className={`w-14 h-14 rounded-2xl border flex items-center justify-center font-display font-black text-xl tracking-tight mb-6 group-hover:scale-105 transition-transform ${company.accentBg} ${company.accentText}`}
-                >
-                  {company.monogram}
+                <div className="w-full flex items-center justify-between mb-6">
+                  <div
+                    className={`w-14 h-14 rounded-2xl border flex items-center justify-center group-hover:scale-110 transition-transform ${company.accentBg} ${company.accentText}`}
+                  >
+                    <CompanyLogo id={company.id} className="w-7 h-7" />
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-[11px] font-bold text-slate-700">
+                    <Sparkles className="w-3 h-3 text-primary" />
+                    {company.impact}
+                  </span>
                 </div>
 
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">
                   {company.industry}
                 </span>
                 <h2 className="font-display font-bold text-2xl text-slate-900 mb-2">

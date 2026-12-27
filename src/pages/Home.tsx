@@ -17,6 +17,7 @@ import {
   Building2,
 } from 'lucide-react';
 import { COMPANIES, TECH_STACK } from '../data/siteData';
+import CompanyLogo from '../components/CompanyLogo';
 
 const CORE_SERVICES = [
   {
@@ -343,46 +344,98 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trusted Companies */}
-      <section className="section-padding relative z-10">
+      {/* Trusted Companies Showcase */}
+      <section className="section-padding relative z-10 overflow-hidden">
         <div className="container-custom">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <div className="badge-orange mb-4">
-                <Building2 className="w-3.5 h-3.5" />
-                Trusted Partners
-              </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
-                Companies That <span className="gradient-text">Trust Us</span>
-              </h2>
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <div className="badge-orange mb-4">
+              <Building2 className="w-3.5 h-3.5" />
+              Trusted Partners
             </div>
-            <Link to="/clients" className="btn-outline">
-              View All Clients
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
+              Brands That <span className="gradient-text">Scale With Us</span>
+            </h2>
+            <p className="text-slate-600 mt-4 text-base sm:text-lg">
+              From fast-growing D2C storefronts to AI-powered platforms, ambitious companies rely on
+              our engineering.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {COMPANIES.map((company) => (
+          {/* Trust Metrics Strip */}
+          <div className="grid grid-cols-3 gap-3 sm:gap-6 max-w-3xl mx-auto mb-12">
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 text-center shadow-sm">
+              <div className="font-display font-black text-2xl sm:text-3xl gradient-text">20+</div>
+              <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">
+                Partner Brands
+              </div>
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 text-center shadow-sm">
+              <div className="font-display font-black text-2xl sm:text-3xl gradient-text">98%</div>
+              <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">
+                Retention Rate
+              </div>
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 text-center shadow-sm">
+              <div className="font-display font-black text-2xl sm:text-3xl gradient-text">4.9★</div>
+              <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">
+                Client Rating
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Dual-Row Brand Logo Marquee */}
+        <div className="space-y-4 py-2">
+          <div className="animate-marquee gap-4">
+            {[...COMPANIES, ...COMPANIES].map((company, idx) => (
               <div
-                key={company.id}
-                className="group rounded-3xl glass border border-slate-200 p-6 sm:p-7 flex flex-col items-start hover:border-primary/40 transition-all"
+                key={`c1-${idx}`}
+                className="group flex items-center gap-4 px-5 py-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-primary/40 hover:shadow-md transition-all min-w-[260px]"
               >
                 <div
-                  className={`w-14 h-14 rounded-2xl border flex items-center justify-center font-display font-black text-xl tracking-tight mb-5 group-hover:scale-105 transition-transform ${company.accentBg} ${company.accentText}`}
+                  className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform ${company.accentBg} ${company.accentText}`}
                 >
-                  {company.monogram}
+                  <CompanyLogo id={company.id} className="w-6 h-6" />
                 </div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">
-                  {company.industry}
-                </span>
-                <h3 className="font-display font-bold text-xl text-slate-900 mb-1.5">
-                  {company.name}
-                </h3>
-                <p className="text-sm text-slate-600">{company.tagline}</p>
+                <div>
+                  <div className="font-display font-bold text-base text-slate-900 leading-tight">
+                    {company.name}
+                  </div>
+                  <div className="text-xs text-slate-500 mt-0.5">{company.industry}</div>
+                </div>
               </div>
             ))}
           </div>
+
+          <div className="animate-marquee-reverse gap-4">
+            {[...COMPANIES.slice().reverse(), ...COMPANIES.slice().reverse()].map(
+              (company, idx) => (
+                <div
+                  key={`c2-${idx}`}
+                  className="group flex items-center gap-4 px-5 py-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-primary/40 hover:shadow-md transition-all min-w-[260px]"
+                >
+                  <div
+                    className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform ${company.accentBg} ${company.accentText}`}
+                  >
+                    <CompanyLogo id={company.id} className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="font-display font-bold text-base text-slate-900 leading-tight">
+                      {company.name}
+                    </div>
+                    <div className="text-xs font-medium text-primary mt-0.5">{company.impact}</div>
+                  </div>
+                </div>
+              )
+            )}
+          </div>
+        </div>
+
+        <div className="container-custom text-center mt-10">
+          <Link to="/clients" className="btn-outline">
+            Explore All Partner Brands
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 
