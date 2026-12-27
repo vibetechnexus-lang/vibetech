@@ -18,7 +18,7 @@ export default function Contact() {
 
   return (
     <div className="relative overflow-hidden">
-      <section className="pt-36 pb-16 lg:pt-44 relative z-10">
+      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 lg:pt-44 relative z-10">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -27,7 +27,7 @@ export default function Contact() {
             className="max-w-3xl"
           >
             <div className="badge-orange mb-6">⟹ Get In Touch</div>
-            <h1 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-white mb-6">
+            <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-white mb-6">
               Let&apos;s Build Something <span className="gradient-text">Great</span>
             </h1>
             <p className="text-lg sm:text-xl text-white/65 leading-relaxed">
@@ -42,7 +42,7 @@ export default function Contact() {
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Form */}
-            <div className="lg:col-span-7 rounded-3xl glass border border-white/10 p-8 md:p-10">
+            <div className="lg:col-span-7 rounded-3xl glass border border-white/10 p-6 sm:p-8 md:p-10">
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
                   <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">

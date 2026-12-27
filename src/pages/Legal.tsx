@@ -1,6 +1,6 @@
 export function Privacy() {
   return (
-    <div className="pt-36 pb-24">
+    <div className="pt-28 pb-16 sm:pt-36 sm:pb-24">
       <div className="container-custom max-w-3xl space-y-6">
         <div className="badge-orange">Legal</div>
         <h1 className="font-display font-black text-4xl sm:text-5xl text-white">
@@ -38,7 +38,7 @@ export function Privacy() {
 
 export function Terms() {
   return (
-    <div className="pt-36 pb-24">
+    <div className="pt-28 pb-16 sm:pt-36 sm:pb-24">
       <div className="container-custom max-w-3xl space-y-6">
         <div className="badge-orange">Legal</div>
         <h1 className="font-display font-black text-4xl sm:text-5xl text-white">

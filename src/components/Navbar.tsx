@@ -7,6 +7,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export default function Navbar() {
       }`}
     >
       <div className="container-custom">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
@@ -151,43 +152,59 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-black/95 backdrop-blur-2xl border-t border-white/10 px-6 py-6 space-y-4">
-          <Link to="/" className="block text-base font-medium text-white/80 hover:text-white">
+        <div className="lg:hidden bg-black/95 backdrop-blur-2xl border-t border-white/10 px-5 py-5 space-y-3 max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <Link to="/" className="block py-2 text-base font-medium text-white/85 hover:text-white">
             Home
           </Link>
-          <Link to="/about" className="block text-base font-medium text-white/80 hover:text-white">
+          <Link to="/about" className="block py-2 text-base font-medium text-white/85 hover:text-white">
             About
           </Link>
           <div className="space-y-2">
-            <Link to="/services" className="block text-base font-medium text-white/80 hover:text-white">
-              Services
-            </Link>
-            <div className="pl-4 space-y-2 border-l border-white/10">
-              {NAV_SERVICES.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="block text-sm text-white/60 hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <div className="flex items-center justify-between">
+              <Link to="/services" className="py-2 text-base font-medium text-white/85 hover:text-white">
+                Services
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileServicesOpen((prev) => !prev)}
+                className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5"
+                aria-label="Toggle Services Submenu"
+              >
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-300 ${
+                    mobileServicesOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
             </div>
+            {mobileServicesOpen && (
+              <div className="pl-4 space-y-1.5 border-l border-white/10">
+                {NAV_SERVICES.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="block py-1.5 text-sm text-white/65 hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
-          <Link to="/portfolio" className="block text-base font-medium text-white/80 hover:text-white">
+          <Link to="/portfolio" className="block py-2 text-base font-medium text-white/85 hover:text-white">
             Portfolio
           </Link>
-          <Link to="/estimate" className="block text-base font-medium text-white/80 hover:text-white">
+          <Link to="/estimate" className="block py-2 text-base font-medium text-white/85 hover:text-white">
             Estimate
           </Link>
-          <Link to="/contact" className="block text-base font-medium text-white/80 hover:text-white">
+          <Link to="/contact" className="block py-2 text-base font-medium text-white/85 hover:text-white">
             Contact
           </Link>
           <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-            <a href="tel:+917977467739" className="flex items-center gap-2 text-sm text-white/80">
+            <a href="tel:+917977467739" className="flex items-center gap-2 py-1 text-sm text-white/80">
               <Phone className="w-4 h-4 text-primary" /> +91 7977467739
             </a>
-            <Link to="/contact" className="btn-primary text-center">
+            <Link to="/contact" className="btn-primary text-center w-full">
               Book Free Call
             </Link>
           </div>

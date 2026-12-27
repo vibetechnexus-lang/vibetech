@@ -14,7 +14,7 @@ export default function Portfolio() {
 
   return (
     <div className="relative overflow-hidden">
-      <section className="pt-36 pb-16 lg:pt-44 relative z-10">
+      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 lg:pt-44 relative z-10">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -23,7 +23,7 @@ export default function Portfolio() {
             className="max-w-3xl"
           >
             <div className="badge-orange mb-6">⟹ Our Portfolio</div>
-            <h1 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-white mb-6">
+            <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-white mb-6">
               Work That Makes Us <span className="gradient-text">Proud</span>
             </h1>
             <p className="text-lg sm:text-xl text-white/65 leading-relaxed">
@@ -117,10 +117,10 @@ export default function Portfolio() {
       {/* Bottom CTA */}
       <section className="section-padding relative z-10">
         <div className="container-custom">
-          <div className="rounded-3xl glass border border-white/10 p-10 md:p-16 text-center relative overflow-hidden">
+          <div className="rounded-3xl glass border border-white/10 p-7 sm:p-10 md:p-16 text-center relative overflow-hidden">
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-primary-dark/20" />
-            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-              <h2 className="font-display font-black text-4xl md:text-5xl text-white">
+            <div className="relative z-10 max-w-2xl mx-auto space-y-5 sm:space-y-6">
+              <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-white">
                 Ready To Be Our Next <span className="gradient-text">Success Story?</span>
               </h2>
               <p className="text-white/65 text-lg">

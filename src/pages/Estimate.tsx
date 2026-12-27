@@ -44,7 +44,7 @@ export default function Estimate() {
 
   return (
     <div className="relative overflow-hidden">
-      <section className="pt-36 pb-16 lg:pt-44 relative z-10">
+      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 lg:pt-44 relative z-10">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -53,7 +53,7 @@ export default function Estimate() {
             className="max-w-3xl"
           >
             <div className="badge-orange mb-6">Instant Pricing Engine</div>
-            <h1 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-white mb-6">
+            <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-white mb-6">
               Build Your <span className="gradient-text">Estimate</span>
             </h1>
             <p className="text-lg sm:text-xl text-white/65 leading-relaxed">
@@ -68,8 +68,8 @@ export default function Estimate() {
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Estimator Card */}
-            <div className="lg:col-span-8 rounded-3xl glass border border-white/10 p-8 md:p-10">
-              <div className="flex items-center justify-between mb-8 pb-6 border-b border-white/10">
+            <div className="lg:col-span-8 rounded-3xl glass border border-white/10 p-6 sm:p-8 md:p-10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-6 border-b border-white/10">
                 <div>
                   <h2 className="font-display font-bold text-2xl text-white">Project Estimator</h2>
                   <p className="text-sm text-white/55">

@@ -36,7 +36,7 @@ export default function About() {
   return (
     <div className="relative overflow-hidden">
       {/* Hero */}
-      <section className="pt-36 pb-20 lg:pt-44 lg:pb-24 relative z-10">
+      <section className="pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 relative z-10">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -45,7 +45,7 @@ export default function About() {
             className="max-w-4xl"
           >
             <div className="badge-orange mb-6">⟹ About VibeTech</div>
-            <h1 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-white mb-6">
+            <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-white mb-6">
               We Build Digital Experiences <span className="gradient-text">That Matter</span>
             </h1>
             <p className="text-lg sm:text-xl text-white/65 max-w-2xl leading-relaxed mb-8">
@@ -60,11 +60,11 @@ export default function About() {
           </motion.div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-12 sm:mt-16">
             {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-3xl glass border border-white/10 p-8 text-center"
+                className="rounded-3xl glass border border-white/10 p-6 sm:p-8 text-center"
               >
                 <div className="font-display font-black text-4xl md:text-5xl gradient-text mb-2">
                   {stat.value}
@@ -81,9 +81,9 @@ export default function About() {
       {/* Core Pillars */}
       <section className="section-padding relative z-10 border-t border-white/10 bg-white/[0.015]">
         <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-16">
             <div className="badge-orange mb-4">⟹ Our Core Pillars</div>
-            <h2 className="font-display font-extrabold text-4xl md:text-5xl text-white">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white">
               What We <span className="gradient-text">Stand For</span>
             </h2>
           </div>
@@ -113,9 +113,9 @@ export default function About() {
       {/* Global Reach */}
       <section className="section-padding relative z-10">
         <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-16">
             <div className="badge-orange mb-4">⟹ Global Reach</div>
-            <h2 className="font-display font-extrabold text-4xl md:text-5xl text-white">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white">
               Operating <span className="gradient-text">Worldwide</span>
             </h2>
           </div>
@@ -168,10 +168,10 @@ export default function About() {
       {/* Bottom CTA */}
       <section className="section-padding relative z-10">
         <div className="container-custom">
-          <div className="rounded-3xl glass border border-white/10 p-10 md:p-16 text-center relative overflow-hidden">
+          <div className="rounded-3xl glass border border-white/10 p-7 sm:p-10 md:p-16 text-center relative overflow-hidden">
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-primary-dark/20" />
-            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-              <h2 className="font-display font-black text-4xl md:text-5xl text-white">
+            <div className="relative z-10 max-w-2xl mx-auto space-y-5 sm:space-y-6">
+              <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-white">
                 Ready To <span className="gradient-text">Build The Future?</span>
               </h2>
               <p className="text-white/65 text-lg">

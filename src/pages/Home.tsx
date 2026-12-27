@@ -100,42 +100,42 @@ export default function Home() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative z-10 pt-36 pb-20 lg:pt-44 lg:pb-28">
+      <section className="relative z-10 pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28">
         <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-7 space-y-7"
+              className="lg:col-span-7 space-y-6 sm:space-y-7"
             >
               <div className="badge-orange">
                 <Sparkles className="w-3.5 h-3.5" />
                 Premium Digital Agency
               </div>
 
-              <h1 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05]">
+              <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05]">
                 Websites That <br />
                 <span className="gradient-text">Grow Your Business</span>
               </h1>
 
-              <p className="text-lg sm:text-xl text-white/65 max-w-xl leading-relaxed">
+              <p className="text-base sm:text-xl text-white/65 max-w-xl leading-relaxed">
                 A digital agency helping brands grow with websites, apps, and AI solutions.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link to="/contact" className="btn-primary">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+                <Link to="/contact" className="btn-primary w-full sm:w-auto">
                   Book Free Call
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link to="/services" className="btn-outline">
+                <Link to="/services" className="btn-outline w-full sm:w-auto">
                   Our Services
                 </Link>
                 <a
                   href="https://wa.me/917977467739"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-sm font-semibold hover:bg-emerald-500/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-sm font-semibold hover:bg-emerald-500/20 transition-colors w-full sm:w-auto"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Chat on WhatsApp
@@ -162,7 +162,7 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.15 }}
               className="lg:col-span-5"
             >
-              <div className="relative rounded-3xl glass p-6 shadow-2xl border border-white/10">
+              <div className="relative rounded-3xl glass p-4 sm:p-6 shadow-2xl border border-white/10">
                 <div className="flex items-center justify-between pb-4 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-red-500/80" />
@@ -182,7 +182,7 @@ export default function Home() {
                   </span>
                 </div>
 
-                <div className="mt-5 rounded-2xl bg-black/70 border border-white/10 p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                <div className="mt-5 rounded-2xl bg-black/70 border border-white/10 p-4 sm:p-5 font-mono text-[11px] sm:text-sm leading-relaxed overflow-x-auto">
                   <div>
                     <span className="text-purple-400">export function</span>{' '}
                     <span className="text-sky-400">scale</span>() {'{'}
@@ -234,23 +234,23 @@ export default function Home() {
       {/* Core Services Section */}
       <section className="section-padding relative z-10">
         <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-16">
             <div className="badge-orange mb-4">Our Expertise</div>
-            <h2 className="font-display font-extrabold text-4xl md:text-5xl text-white">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white">
               Our Core <span className="gradient-text">Services</span>
             </h2>
-            <p className="text-white/60 mt-4 text-lg">
+            <p className="text-white/60 mt-4 text-base sm:text-lg">
               We build, design, and grow digital products that drive real business results.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Active Service Showcase */}
-            <div className="lg:col-span-7 rounded-3xl glass p-8 md:p-10 border border-white/10">
+            <div className="lg:col-span-7 rounded-3xl glass p-6 sm:p-8 md:p-10 border border-white/10">
               <div className="w-14 h-14 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center mb-6">
                 <CurrentIcon className="w-7 h-7 text-primary" />
               </div>
-              <h3 className="font-display font-bold text-3xl text-white mb-2">
+              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
                 {CORE_SERVICES[activeService].title}
               </h3>
               <p className="text-white/60 text-lg mb-8">
@@ -313,9 +313,9 @@ export default function Home() {
       {/* Features That Drive Success */}
       <section className="section-padding relative z-10 border-t border-white/10 bg-white/[0.015]">
         <div className="container-custom">
-          <div className="max-w-2xl mb-16">
+          <div className="max-w-2xl mb-10 md:mb-16">
             <div className="badge-orange mb-4">IT Solutions</div>
-            <h2 className="font-display font-extrabold text-4xl md:text-5xl text-white">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white">
               Features That <span className="gradient-text">Drive Success.</span>
             </h2>
             <p className="text-white/60 mt-4 text-lg">
@@ -355,7 +355,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <div className="badge-orange mb-4">Our Selected Work</div>
-              <h2 className="font-display font-extrabold text-4xl md:text-5xl text-white">
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white">
                 Projects That <span className="gradient-text">Define Excellence</span>
               </h2>
             </div>
@@ -460,11 +460,11 @@ export default function Home() {
       {/* Bottom CTA */}
       <section className="section-padding relative z-10">
         <div className="container-custom">
-          <div className="rounded-3xl glass border border-white/10 p-10 md:p-16 text-center relative overflow-hidden">
+          <div className="rounded-3xl glass border border-white/10 p-7 sm:p-10 md:p-16 text-center relative overflow-hidden">
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-primary-dark/20" />
-            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+            <div className="relative z-10 max-w-2xl mx-auto space-y-5 sm:space-y-6">
               <div className="badge-orange">Available for New Projects</div>
-              <h2 className="font-display font-black text-4xl md:text-5xl text-white">
+              <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-white">
                 Ready to Build Something <span className="gradient-text">Extraordinary?</span>
               </h2>
               <p className="text-white/65 text-lg">
