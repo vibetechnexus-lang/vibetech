@@ -15,7 +15,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="border-t border-white/10 bg-black relative z-10">
+      <footer className="border-t border-slate-200 bg-white relative z-10">
         <div className="container-custom py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
             {/* Brand */}
@@ -24,15 +24,15 @@ export default function Footer() {
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center">
                   <Zap className="w-5 h-5 text-white fill-white/20" />
                 </div>
-                <span className="font-display font-extrabold text-2xl tracking-tight text-white">
+                <span className="font-display font-extrabold text-2xl tracking-tight text-slate-900">
                   Vibe<span className="text-primary">Tech</span>
                 </span>
               </Link>
-              <p className="text-sm text-white/55 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 We transform ideas into premium digital experiences — websites, apps, and AI solutions
                 that drive real growth.
               </p>
-              <div className="space-y-2.5 text-sm text-white/65">
+              <div className="space-y-2.5 text-sm text-slate-600">
                 <a
                   href="mailto:hello@vibetech.online"
                   className="flex items-center gap-2.5 hover:text-primary transition-colors"
@@ -56,32 +56,32 @@ export default function Footer() {
 
             {/* Services */}
             <div>
-              <h4 className="font-display font-bold text-white uppercase tracking-wider text-sm mb-5">
+              <h4 className="font-display font-bold text-slate-900 uppercase tracking-wider text-sm mb-5">
                 Services
               </h4>
-              <ul className="space-y-3 text-sm text-white/60">
+              <ul className="space-y-3 text-sm text-slate-600">
                 <li>
-                  <Link to="/services/web" className="hover:text-white transition-colors">
+                  <Link to="/services/web" className="hover:text-primary transition-colors">
                     Website Development
                   </Link>
                 </li>
                 <li>
-                  <Link to="/services/app" className="hover:text-white transition-colors">
+                  <Link to="/services/app" className="hover:text-primary transition-colors">
                     Mobile Apps
                   </Link>
                 </li>
                 <li>
-                  <Link to="/services/ecommerce" className="hover:text-white transition-colors">
+                  <Link to="/services/ecommerce" className="hover:text-primary transition-colors">
                     E-Commerce Stores
                   </Link>
                 </li>
                 <li>
-                  <Link to="/services/ui-ux" className="hover:text-white transition-colors">
+                  <Link to="/services/ui-ux" className="hover:text-primary transition-colors">
                     UI/UX Design
                   </Link>
                 </li>
                 <li>
-                  <Link to="/services/amc" className="hover:text-white transition-colors">
+                  <Link to="/services/amc" className="hover:text-primary transition-colors">
                     Maintenance (AMC)
                   </Link>
                 </li>
@@ -90,27 +90,27 @@ export default function Footer() {
 
             {/* Company */}
             <div>
-              <h4 className="font-display font-bold text-white uppercase tracking-wider text-sm mb-5">
+              <h4 className="font-display font-bold text-slate-900 uppercase tracking-wider text-sm mb-5">
                 Company
               </h4>
-              <ul className="space-y-3 text-sm text-white/60">
+              <ul className="space-y-3 text-sm text-slate-600">
                 <li>
-                  <Link to="/about" className="hover:text-white transition-colors">
+                  <Link to="/about" className="hover:text-primary transition-colors">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link to="/portfolio" className="hover:text-white transition-colors">
+                  <Link to="/portfolio" className="hover:text-primary transition-colors">
                     Portfolio
                   </Link>
                 </li>
                 <li>
-                  <Link to="/estimate" className="hover:text-white transition-colors">
+                  <Link to="/estimate" className="hover:text-primary transition-colors">
                     Estimate
                   </Link>
                 </li>
                 <li>
-                  <Link to="/contact" className="hover:text-white transition-colors">
+                  <Link to="/contact" className="hover:text-primary transition-colors">
                     Contact
                   </Link>
                 </li>
@@ -119,10 +119,10 @@ export default function Footer() {
 
             {/* Subscribe */}
             <div>
-              <h4 className="font-display font-bold text-white uppercase tracking-wider text-sm mb-5">
+              <h4 className="font-display font-bold text-slate-900 uppercase tracking-wider text-sm mb-5">
                 Subscribe
               </h4>
-              <p className="text-sm text-white/55 mb-4">
+              <p className="text-sm text-slate-600 mb-4">
                 Get the latest insights on digital growth and technology trends.
               </p>
               <form onSubmit={handleSubscribe} className="space-y-3">
@@ -132,7 +132,7 @@ export default function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-primary"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-primary"
                 />
                 <button type="submit" className="btn-primary w-full text-sm !py-2.5">
                   {subscribed ? 'Subscribed!' : 'Subscribe'}
@@ -142,13 +142,13 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+          <div className="mt-14 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <p>© 2026 VibeTech. All rights reserved. Made with ❤️ in India.</p>
             <div className="flex items-center gap-6">
-              <Link to="/privacy" className="hover:text-white transition-colors">
+              <Link to="/privacy" className="hover:text-slate-900 transition-colors">
                 Privacy Policy
               </Link>
-              <Link to="/terms" className="hover:text-white transition-colors">
+              <Link to="/terms" className="hover:text-slate-900 transition-colors">
                 Terms &amp; Conditions
               </Link>
             </div>

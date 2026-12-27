@@ -53,10 +53,10 @@ export default function Estimate() {
             className="max-w-3xl"
           >
             <div className="badge-orange mb-6">Instant Pricing Engine</div>
-            <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-white mb-6">
+            <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-slate-900 mb-6">
               Build Your <span className="gradient-text">Estimate</span>
             </h1>
-            <p className="text-lg sm:text-xl text-white/65 leading-relaxed">
+            <p className="text-lg sm:text-xl text-slate-600 leading-relaxed">
               Select the services you need, define the complexity, and set your timeline to get an
               instant approximation of your project&apos;s investment.
             </p>
@@ -68,15 +68,15 @@ export default function Estimate() {
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Estimator Card */}
-            <div className="lg:col-span-8 rounded-3xl glass border border-white/10 p-6 sm:p-8 md:p-10">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-6 border-b border-white/10">
+            <div className="lg:col-span-8 rounded-3xl glass border border-slate-200 p-6 sm:p-8 md:p-10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-6 border-b border-slate-200">
                 <div>
-                  <h2 className="font-display font-bold text-2xl text-white">Project Estimator</h2>
-                  <p className="text-sm text-white/55">
+                  <h2 className="font-display font-bold text-2xl text-slate-900">Project Estimator</h2>
+                  <p className="text-sm text-slate-500">
                     Get an instant, customized cost estimation.
                   </p>
                 </div>
-                <span className="px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/30 text-xs font-bold text-primary">
+                <span className="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-bold text-primary">
                   Step {step} of 3
                 </span>
               </div>
@@ -84,10 +84,10 @@ export default function Estimate() {
               {step === 1 && (
                 <div className="space-y-6">
                   <div>
-                    <h3 className="font-display font-bold text-xl text-white">
+                    <h3 className="font-display font-bold text-xl text-slate-900">
                       1. What services do you need?
                     </h3>
-                    <p className="text-sm text-white/55">(Select all that apply)</p>
+                    <p className="text-sm text-slate-500">(Select all that apply)</p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -100,16 +100,16 @@ export default function Estimate() {
                           onClick={() => toggleService(srv.id)}
                           className={`p-5 rounded-2xl border text-left transition-all flex items-center justify-between ${
                             active
-                              ? 'bg-primary/15 border-primary text-white'
-                              : 'bg-white/[0.03] border-white/10 text-white/75 hover:bg-white/[0.06]'
+                              ? 'bg-primary/5 border-primary text-slate-900 shadow-sm'
+                              : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                           }`}
                         >
                           <span className="font-semibold">{srv.label}</span>
                           <span
-                            className={`w-6 h-6 rounded-full flex items-center justify-center border ${
+                            className={`w-6 h-6 rounded-full flex items-center justify-center border shrink-0 ${
                               active
                                 ? 'bg-primary border-primary text-white'
-                                : 'border-white/25'
+                                : 'border-slate-300 bg-white'
                             }`}
                           >
                             {active && <Check className="w-3.5 h-3.5" />}
@@ -124,10 +124,10 @@ export default function Estimate() {
               {step === 2 && (
                 <div className="space-y-6">
                   <div>
-                    <h3 className="font-display font-bold text-xl text-white">
+                    <h3 className="font-display font-bold text-xl text-slate-900">
                       2. Define project complexity
                     </h3>
-                    <p className="text-sm text-white/55">
+                    <p className="text-sm text-slate-500">
                       Choose the scope that best matches your vision.
                     </p>
                   </div>
@@ -140,12 +140,12 @@ export default function Estimate() {
                         onClick={() => setComplexity(opt.id)}
                         className={`w-full p-5 rounded-2xl border text-left transition-all ${
                           complexity === opt.id
-                            ? 'bg-primary/15 border-primary text-white'
-                            : 'bg-white/[0.03] border-white/10 text-white/75 hover:bg-white/[0.06]'
+                            ? 'bg-primary/5 border-primary text-slate-900 shadow-sm'
+                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                         }`}
                       >
                         <div className="font-bold text-lg">{opt.label}</div>
-                        <div className="text-sm text-white/55 mt-1">{opt.desc}</div>
+                        <div className="text-sm text-slate-500 mt-1">{opt.desc}</div>
                       </button>
                     ))}
                   </div>
@@ -155,10 +155,10 @@ export default function Estimate() {
               {step === 3 && (
                 <div className="space-y-6">
                   <div>
-                    <h3 className="font-display font-bold text-xl text-white">
+                    <h3 className="font-display font-bold text-xl text-slate-900">
                       3. Desired delivery timeline
                     </h3>
-                    <p className="text-sm text-white/55">
+                    <p className="text-sm text-slate-500">
                       Select how fast you want to launch.
                     </p>
                   </div>
@@ -171,8 +171,8 @@ export default function Estimate() {
                         onClick={() => setTimeline(opt.id)}
                         className={`w-full p-5 rounded-2xl border text-left transition-all ${
                           timeline === opt.id
-                            ? 'bg-primary/15 border-primary text-white'
-                            : 'bg-white/[0.03] border-white/10 text-white/75 hover:bg-white/[0.06]'
+                            ? 'bg-primary/5 border-primary text-slate-900 shadow-sm'
+                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                         }`}
                       >
                         <div className="font-bold text-lg">{opt.label}</div>
@@ -182,7 +182,7 @@ export default function Estimate() {
                 </div>
               )}
 
-              <div className="flex items-center justify-between mt-10 pt-6 border-t border-white/10">
+              <div className="flex items-center justify-between gap-3 mt-10 pt-6 border-t border-slate-200">
                 <button
                   type="button"
                   disabled={step === 1}
@@ -214,32 +214,32 @@ export default function Estimate() {
 
             {/* Live Summary + Info */}
             <div className="lg:col-span-4 space-y-6">
-              <div className="rounded-3xl glass border border-primary/30 p-7">
+              <div className="rounded-3xl glass border border-primary/25 p-7">
                 <div className="flex items-center gap-3 mb-4">
                   <Calculator className="w-5 h-5 text-primary" />
-                  <span className="text-xs font-bold uppercase tracking-widest text-white/60">
+                  <span className="text-xs font-bold uppercase tracking-widest text-slate-500">
                     Estimated Investment
                   </span>
                 </div>
                 <div className="font-display font-black text-4xl gradient-text">
                   ₹{estimatedTotal.toLocaleString('en-IN')}
                 </div>
-                <p className="text-xs text-white/50 mt-2">
+                <p className="text-xs text-slate-500 mt-2">
                   Approximate scoping range based on {selectedServices.length} selected service(s).
                 </p>
               </div>
 
-              <div className="rounded-3xl glass border border-white/10 p-7 space-y-3">
-                <h3 className="font-display font-bold text-lg text-white">Is this a final quote?</h3>
-                <p className="text-sm text-white/60 leading-relaxed">
+              <div className="rounded-3xl glass border border-slate-200 p-7 space-y-3">
+                <h3 className="font-display font-bold text-lg text-slate-900">Is this a final quote?</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   No, these estimates are strictly for scoping purposes. Every custom software project
                   has unique nuances. We provide a binding quote after our Discovery Phase.
                 </p>
               </div>
 
-              <div className="rounded-3xl glass border border-white/10 p-7 space-y-4">
-                <h3 className="font-display font-bold text-lg text-white">Not sure what you need?</h3>
-                <p className="text-sm text-white/60 leading-relaxed">
+              <div className="rounded-3xl glass border border-slate-200 p-7 space-y-4">
+                <h3 className="font-display font-bold text-lg text-slate-900">Not sure what you need?</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   That&apos;s exactly what we&apos;re here for. We offer free consultation calls to
                   help define your architecture and requirements.
                 </p>

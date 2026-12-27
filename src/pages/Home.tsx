@@ -95,8 +95,8 @@ export default function Home() {
     <div className="relative overflow-hidden">
       {/* Ambient Background Glows */}
       <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute -top-40 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/15 blur-[160px]" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full bg-primary-dark/15 blur-[160px]" />
+        <div className="absolute -top-40 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[160px]" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full bg-rose-200/40 blur-[160px]" />
       </div>
 
       {/* Hero Section */}
@@ -114,12 +114,12 @@ export default function Home() {
                 Premium Digital Agency
               </div>
 
-              <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05]">
+              <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-slate-900">
                 Websites That <br />
                 <span className="gradient-text">Grow Your Business</span>
               </h1>
 
-              <p className="text-base sm:text-xl text-white/65 max-w-xl leading-relaxed">
+              <p className="text-base sm:text-xl text-slate-600 max-w-xl leading-relaxed">
                 A digital agency helping brands grow with websites, apps, and AI solutions.
               </p>
 
@@ -135,14 +135,14 @@ export default function Home() {
                   href="https://wa.me/917977467739"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-sm font-semibold hover:bg-emerald-500/20 transition-colors w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-semibold hover:bg-emerald-100 transition-colors w-full sm:w-auto"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Chat on WhatsApp
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-6 pt-4 text-sm text-white/60">
+              <div className="flex flex-wrap items-center gap-6 pt-4 text-sm text-slate-600">
                 <span className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-primary" /> 10+ Projects Delivered
                 </span>
@@ -162,27 +162,27 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.15 }}
               className="lg:col-span-5"
             >
-              <div className="relative rounded-3xl glass p-4 sm:p-6 shadow-2xl border border-white/10">
-                <div className="flex items-center justify-between pb-4 border-b border-white/10">
+              <div className="relative rounded-3xl glass p-4 sm:p-6 shadow-2xl border border-slate-200/80">
+                <div className="flex items-center justify-between pb-4 border-b border-slate-200">
                   <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <span className="w-3 h-3 rounded-full bg-amber-400/80" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-400/80" />
+                    <span className="w-3 h-3 rounded-full bg-red-400" />
+                    <span className="w-3 h-3 rounded-full bg-amber-400" />
+                    <span className="w-3 h-3 rounded-full bg-emerald-400" />
                   </div>
-                  <span className="text-xs font-mono text-white/50">dashboard.exe</span>
+                  <span className="text-xs font-mono text-slate-400">dashboard.exe</span>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between rounded-2xl bg-white/5 border border-white/10 p-5">
+                <div className="mt-6 flex items-center justify-between rounded-2xl bg-slate-50 border border-slate-200 p-5">
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-white/50">Project ROI</p>
-                    <p className="font-display font-black text-3xl text-white mt-1">+240.5%</p>
+                    <p className="text-xs uppercase tracking-widest text-slate-500">Project ROI</p>
+                    <p className="font-display font-black text-3xl text-slate-900 mt-1">+240.5%</p>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold tracking-wider">
                     BOOST
                   </span>
                 </div>
 
-                <div className="mt-5 rounded-2xl bg-black/70 border border-white/10 p-4 sm:p-5 font-mono text-[11px] sm:text-sm leading-relaxed overflow-x-auto">
+                <div className="mt-5 rounded-2xl bg-slate-950 text-slate-100 border border-slate-800 p-4 sm:p-5 font-mono text-[11px] sm:text-sm leading-relaxed overflow-x-auto">
                   <div>
                     <span className="text-purple-400">export function</span>{' '}
                     <span className="text-sky-400">scale</span>() {'{'}
@@ -206,12 +206,12 @@ export default function Home() {
       </section>
 
       {/* Tech Stack Marquee */}
-      <section className="relative z-10 py-10 border-y border-white/10 bg-white/[0.02] overflow-hidden space-y-4">
+      <section className="relative z-10 py-10 border-y border-slate-200 bg-white overflow-hidden space-y-4">
         <div className="animate-marquee gap-4">
           {[...TECH_STACK, ...TECH_STACK].map((tech, idx) => (
             <div
               key={`m1-${idx}`}
-              className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-white/80 whitespace-nowrap"
+              className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 whitespace-nowrap"
             >
               <span>{tech.icon}</span>
               <span>{tech.name}</span>
@@ -222,7 +222,7 @@ export default function Home() {
           {[...TECH_STACK.slice().reverse(), ...TECH_STACK.slice().reverse()].map((tech, idx) => (
             <div
               key={`m2-${idx}`}
-              className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-white/80 whitespace-nowrap"
+              className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 whitespace-nowrap"
             >
               <span>{tech.icon}</span>
               <span>{tech.name}</span>
@@ -236,24 +236,24 @@ export default function Home() {
         <div className="container-custom">
           <div className="text-center max-w-2xl mx-auto mb-10 md:mb-16">
             <div className="badge-orange mb-4">Our Expertise</div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
               Our Core <span className="gradient-text">Services</span>
             </h2>
-            <p className="text-white/60 mt-4 text-base sm:text-lg">
+            <p className="text-slate-600 mt-4 text-base sm:text-lg">
               We build, design, and grow digital products that drive real business results.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Active Service Showcase */}
-            <div className="lg:col-span-7 rounded-3xl glass p-6 sm:p-8 md:p-10 border border-white/10">
-              <div className="w-14 h-14 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center mb-6">
+            <div className="lg:col-span-7 rounded-3xl glass p-6 sm:p-8 md:p-10 border border-slate-200">
+              <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6">
                 <CurrentIcon className="w-7 h-7 text-primary" />
               </div>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
+              <h3 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-2">
                 {CORE_SERVICES[activeService].title}
               </h3>
-              <p className="text-white/60 text-lg mb-8">
+              <p className="text-slate-600 text-lg mb-8">
                 {CORE_SERVICES[activeService].subtitle}
               </p>
 
@@ -261,7 +261,7 @@ export default function Home() {
                 {CORE_SERVICES[activeService].bullets.map((b) => (
                   <div
                     key={b}
-                    className="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white/85"
+                    className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800"
                   >
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
                     <span>{b}</span>
@@ -287,20 +287,20 @@ export default function Home() {
                     onClick={() => setActiveService(idx)}
                     className={`w-full text-left p-5 rounded-2xl border transition-all flex items-center gap-4 ${
                       isSelected
-                        ? 'bg-primary/15 border-primary/50 shadow-lg shadow-primary/10'
-                        : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.06]'
+                        ? 'bg-primary/5 border-primary/40 shadow-md'
+                        : 'bg-white border-slate-200 hover:bg-slate-50'
                     }`}
                   >
                     <div
                       className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
-                        isSelected ? 'bg-primary text-white' : 'bg-white/5 text-primary'
+                        isSelected ? 'bg-primary text-white' : 'bg-slate-100 text-primary'
                       }`}
                     >
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-display font-bold text-lg text-white">{srv.title}</h4>
-                      <p className="text-sm text-white/55">{srv.subtitle}</p>
+                      <h4 className="font-display font-bold text-lg text-slate-900">{srv.title}</h4>
+                      <p className="text-sm text-slate-500">{srv.subtitle}</p>
                     </div>
                   </button>
                 );
@@ -311,14 +311,14 @@ export default function Home() {
       </section>
 
       {/* Features That Drive Success */}
-      <section className="section-padding relative z-10 border-t border-white/10 bg-white/[0.015]">
+      <section className="section-padding relative z-10 border-t border-slate-200 bg-slate-100/60">
         <div className="container-custom">
           <div className="max-w-2xl mb-10 md:mb-16">
             <div className="badge-orange mb-4">IT Solutions</div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
               Features That <span className="gradient-text">Drive Success.</span>
             </h2>
-            <p className="text-white/60 mt-4 text-lg">
+            <p className="text-slate-600 mt-4 text-lg">
               We engineer digital ecosystems that define industry standards and provide measurable value
               to your business.
             </p>
@@ -330,18 +330,18 @@ export default function Home() {
               return (
                 <div
                   key={f.num}
-                  className="rounded-3xl glass p-7 border border-white/10 hover:border-primary/40 transition-all group"
+                  className="rounded-3xl glass p-7 border border-slate-200 hover:border-primary/40 transition-all group"
                 >
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-display font-black text-3xl text-white/20 group-hover:text-primary/60 transition-colors">
+                    <span className="font-display font-black text-3xl text-slate-300 group-hover:text-primary/60 transition-colors">
                       {f.num}
                     </span>
-                    <div className="w-11 h-11 rounded-xl bg-primary/15 flex items-center justify-center text-primary">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
-                  <h3 className="font-display font-bold text-xl text-white mb-3">{f.title}</h3>
-                  <p className="text-sm text-white/55 leading-relaxed">{f.desc}</p>
+                  <h3 className="font-display font-bold text-xl text-slate-900 mb-3">{f.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{f.desc}</p>
                 </div>
               );
             })}
@@ -355,7 +355,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <div className="badge-orange mb-4">Our Selected Work</div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white">
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
                 Projects That <span className="gradient-text">Define Excellence</span>
               </h2>
             </div>
@@ -374,8 +374,8 @@ export default function Home() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
                   activeCategory === cat
-                    ? 'bg-primary text-white shadow-lg shadow-primary/30'
-                    : 'bg-white/5 text-white/65 border border-white/10 hover:text-white'
+                    ? 'bg-primary text-white shadow-lg shadow-primary/25'
+                    : 'bg-white text-slate-600 border border-slate-200 hover:text-slate-900'
                 }`}
               >
                 {cat}
@@ -384,7 +384,7 @@ export default function Home() {
           </div>
 
           {filteredProjects.length === 0 ? (
-            <div className="rounded-3xl glass p-12 text-center text-white/60">
+            <div className="rounded-3xl glass p-12 text-center text-slate-600">
               No projects in this category yet — check out All projects or contact us for custom mobile builds.
             </div>
           ) : (
@@ -392,18 +392,18 @@ export default function Home() {
               {filteredProjects.map((project) => (
                 <div
                   key={project.id}
-                  className="group rounded-3xl glass border border-white/10 overflow-hidden flex flex-col hover:border-primary/40 transition-all"
+                  className="group rounded-3xl glass border border-slate-200 overflow-hidden flex flex-col hover:border-primary/40 transition-all"
                 >
-                  <div className="relative h-56 overflow-hidden bg-white/5">
+                  <div className="relative h-56 overflow-hidden bg-slate-100">
                     <img
                       src={project.image}
                       alt={project.title}
                       loading="lazy"
-                      className="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                     <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
+                      <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 text-xs font-semibold text-slate-900">
                         {project.category}
                       </span>
                     </div>
@@ -414,29 +414,29 @@ export default function Home() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/5 text-white/65"
+                          className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-slate-600"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    <h3 className="font-display font-bold text-2xl text-white mb-4">
+                    <h3 className="font-display font-bold text-2xl text-slate-900 mb-4">
                       {project.title}
                     </h3>
 
                     <div className="space-y-3 text-sm mb-6 flex-1">
-                      <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                         <span className="text-xs font-bold uppercase tracking-wider text-primary block mb-1">
                           The Problem
                         </span>
-                        <p className="text-white/65">{project.problem}</p>
+                        <p className="text-slate-600">{project.problem}</p>
                       </div>
-                      <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 block mb-1">
+                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 block mb-1">
                           The Solution
                         </span>
-                        <p className="text-white/65">{project.solution}</p>
+                        <p className="text-slate-600">{project.solution}</p>
                       </div>
                     </div>
 
@@ -444,7 +444,7 @@ export default function Home() {
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-light transition-colors"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-dark transition-colors"
                     >
                       View Project
                       <ExternalLink className="w-4 h-4" />
@@ -460,14 +460,14 @@ export default function Home() {
       {/* Bottom CTA */}
       <section className="section-padding relative z-10">
         <div className="container-custom">
-          <div className="rounded-3xl glass border border-white/10 p-7 sm:p-10 md:p-16 text-center relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-primary-dark/20" />
+          <div className="rounded-3xl glass border border-slate-200 p-7 sm:p-10 md:p-16 text-center relative overflow-hidden">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-rose-200/30" />
             <div className="relative z-10 max-w-2xl mx-auto space-y-5 sm:space-y-6">
               <div className="badge-orange">Available for New Projects</div>
-              <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-white">
+              <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-slate-900">
                 Ready to Build Something <span className="gradient-text">Extraordinary?</span>
               </h2>
-              <p className="text-white/65 text-lg">
+              <p className="text-slate-600 text-lg">
                 Let&apos;s turn your vision into reality. We partner with ambitious brands to create
                 digital experiences that perform.
               </p>
