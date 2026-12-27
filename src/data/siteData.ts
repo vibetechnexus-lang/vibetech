@@ -30,6 +30,15 @@ export interface ProjectItem {
   url: string;
 }
 
+export interface CompanyItem {
+  id: string;
+  name: string;
+  industry: string;
+  impact: string;
+  accentBg: string;
+  accentText: string;
+}
+
 export const NAV_SERVICES = [
   { label: 'Website Development', to: '/services/web' },
   { label: 'E-Commerce Website', to: '/services/ecommerce' },
@@ -459,4 +468,19 @@ export const TECH_STACK = [
   { icon: '🐘', name: 'PostgreSQL' },
   { icon: '🐳', name: 'Docker' },
   { icon: '🎨', name: 'Figma' },
+];
+
+export const COMPANIES: CompanyItem[] = [
+  { id: 'dessi-chaska', name: 'Dessi Chaska', industry: 'Food & Beverage', impact: '+180% Online Orders', accentBg: 'bg-amber-50 border-amber-200', accentText: 'text-amber-600' },
+  { id: 'stepper-footwear', name: 'Stepper Footwear', industry: 'E-Commerce', impact: '3.2x Conversion Lift', accentBg: 'bg-rose-50 border-rose-200', accentText: 'text-rose-600' },
+  { id: 'layered-love', name: 'Layered Love', industry: 'Food & Beverage', impact: '2.5x Repeat Buyers', accentBg: 'bg-pink-50 border-pink-200', accentText: 'text-pink-600' },
+  { id: 'attendance-io', name: 'AttendanceIO', industry: 'SaaS & AI', impact: '50k+ Daily Scans', accentBg: 'bg-sky-50 border-sky-200', accentText: 'text-sky-600' },
+  { id: 'nexacloud', name: 'NexaCloud', industry: 'Enterprise', impact: '99.98% Uptime SLA', accentBg: 'bg-indigo-50 border-indigo-200', accentText: 'text-indigo-600' },
+  { id: 'finpulse', name: 'FinPulse', industry: 'FinTech', impact: '40% Faster Ops', accentBg: 'bg-emerald-50 border-emerald-200', accentText: 'text-emerald-600' },
+  { id: 'urbankart', name: 'UrbanKart', industry: 'E-Commerce', impact: '120+ Active Vendors', accentBg: 'bg-orange-50 border-orange-200', accentText: 'text-orange-600' },
+  { id: 'aura-health', name: 'Aura Health', industry: 'HealthTech', impact: '4.9/5 Patient UX', accentBg: 'bg-teal-50 border-teal-200', accentText: 'text-teal-600' },
+  { id: 'veloce-motors', name: 'Veloce Motors', industry: 'Automotive', impact: '2.1x Test Drives', accentBg: 'bg-red-50 border-red-200', accentText: 'text-red-600' },
+  { id: 'kinetix-labs', name: 'Kinetix Labs', industry: 'AI & Biotech', impact: '10x Faster R&D', accentBg: 'bg-violet-50 border-violet-200', accentText: 'text-violet-600' },
+  { id: 'solace-living', name: 'Solace Living', industry: 'PropTech', impact: '85k+ Monthly Visits', accentBg: 'bg-cyan-50 border-cyan-200', accentText: 'text-cyan-600' },
+  { id: 'pulsegrid', name: 'PulseGrid', industry: 'Clean Energy', impact: '30% Grid Efficiency', accentBg: 'bg-lime-50 border-lime-200', accentText: 'text-lime-700' },
 ];

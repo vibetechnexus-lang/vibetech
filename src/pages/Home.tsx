@@ -15,8 +15,11 @@ import {
   Layers,
   BadgeDollarSign,
   ExternalLink,
+  Building2,
 } from 'lucide-react';
-import { PROJECTS, TECH_STACK } from '../data/siteData';
+import { PROJECTS, TECH_STACK, COMPANIES } from '../data/siteData';
+import TechLogo from '../components/TechLogo';
+import CompanyLogo from '../components/CompanyLogo';
 
 const CORE_SERVICES = [
   {
@@ -213,7 +216,7 @@ export default function Home() {
               key={`m1-${idx}`}
               className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 whitespace-nowrap"
             >
-              <span>{tech.icon}</span>
+              <TechLogo name={tech.name} className="w-4 h-4 shrink-0" />
               <span>{tech.name}</span>
             </div>
           ))}
@@ -224,7 +227,7 @@ export default function Home() {
               key={`m2-${idx}`}
               className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 whitespace-nowrap"
             >
-              <span>{tech.icon}</span>
+              <TechLogo name={tech.name} className="w-4 h-4 shrink-0" />
               <span>{tech.name}</span>
             </div>
           ))}
@@ -345,6 +348,67 @@ export default function Home() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Trusted Clients Logo Marquee */}
+      <section className="section-padding relative z-10 overflow-hidden border-t border-slate-200 bg-white">
+        <div className="container-custom mb-10">
+          <div className="text-center max-w-2xl mx-auto">
+            <div className="badge-orange mb-4">
+              <Building2 className="w-3.5 h-3.5" />
+              Trusted Clients
+            </div>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
+              Brands That <span className="gradient-text">Trust Us</span>
+            </h2>
+          </div>
+        </div>
+
+        <div className="space-y-4 py-2">
+          <div className="animate-marquee gap-4">
+            {[...COMPANIES, ...COMPANIES].map((company, idx) => (
+              <div
+                key={`c1-${idx}`}
+                className="group flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-primary/40 hover:bg-white hover:shadow-md transition-all min-w-[250px]"
+              >
+                <div
+                  className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform ${company.accentBg} ${company.accentText}`}
+                >
+                  <CompanyLogo id={company.id} className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="font-display font-bold text-base text-slate-900 leading-tight">
+                    {company.name}
+                  </div>
+                  <div className="text-xs text-slate-500 mt-0.5">{company.industry}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="animate-marquee-reverse gap-4">
+            {[...COMPANIES.slice().reverse(), ...COMPANIES.slice().reverse()].map(
+              (company, idx) => (
+                <div
+                  key={`c2-${idx}`}
+                  className="group flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-primary/40 hover:bg-white hover:shadow-md transition-all min-w-[250px]"
+                >
+                  <div
+                    className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform ${company.accentBg} ${company.accentText}`}
+                  >
+                    <CompanyLogo id={company.id} className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="font-display font-bold text-base text-slate-900 leading-tight">
+                      {company.name}
+                    </div>
+                    <div className="text-xs font-medium text-primary mt-0.5">{company.impact}</div>
+                  </div>
+                </div>
+              )
+            )}
           </div>
         </div>
       </section>
