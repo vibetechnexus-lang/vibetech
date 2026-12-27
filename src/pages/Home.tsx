@@ -103,108 +103,100 @@ export default function Home() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative z-10 pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-28">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-7 space-y-6 sm:space-y-7"
-            >
-              <div className="badge-orange">
-                <Sparkles className="w-3.5 h-3.5" />
-                Premium Digital Agency
-              </div>
+      <section className="relative z-10 pt-24 pb-12 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24">
+        {/* Subtle decorative grid */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.35]"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+            maskImage: 'radial-gradient(ellipse at center, black 35%, transparent 75%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at center, black 35%, transparent 75%)',
+          }}
+        />
 
-              <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-slate-900">
-                Websites That <br />
-                <span className="gradient-text">Grow Your Business</span>
-              </h1>
+        <div className="container-custom relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto text-center space-y-5 sm:space-y-7"
+          >
+            <div className="badge-orange mx-auto">
+              <Sparkles className="w-3.5 h-3.5" />
+              Premium Digital Agency
+            </div>
 
-              <p className="text-base sm:text-xl text-slate-600 max-w-xl leading-relaxed">
-                A digital agency helping brands grow with websites, apps, and AI solutions.
-              </p>
+            <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] sm:leading-[1.05] text-slate-900">
+              Websites That <br className="hidden sm:inline" />
+              <span className="gradient-text">Grow Your Business</span>
+            </h1>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
-                <Link to="/contact" className="btn-primary w-full sm:w-auto">
-                  Book Free Call
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link to="/services" className="btn-outline w-full sm:w-auto">
-                  Our Services
-                </Link>
-                <a
-                  href="https://wa.me/917977467739"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-semibold hover:bg-emerald-100 transition-colors w-full sm:w-auto"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  Chat on WhatsApp
-                </a>
-              </div>
+            <p className="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              A digital agency helping brands grow with high-converting websites, mobile apps, and
+              AI solutions.
+            </p>
 
-              <div className="flex flex-wrap items-center gap-6 pt-4 text-sm text-slate-600">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary" /> 10+ Projects Delivered
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary" /> Fast Delivery
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary" /> Client Satisfaction
-                </span>
-              </div>
-            </motion.div>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
+              <Link to="/contact" className="btn-primary w-full sm:w-auto">
+                Book Free Call
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/services" className="btn-outline w-full sm:w-auto">
+                Our Services
+              </Link>
+              <a
+                href="https://wa.me/917977467739"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 text-sm font-semibold hover:bg-emerald-100 transition-colors w-full sm:w-auto"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Chat on WhatsApp
+              </a>
+            </div>
 
-            {/* Right Interactive Dashboard Mockup */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="lg:col-span-5"
-            >
-              <div className="relative rounded-3xl glass p-4 sm:p-6 shadow-2xl border border-slate-200/80">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-red-400" />
-                    <span className="w-3 h-3 rounded-full bg-amber-400" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-400" />
-                  </div>
-                  <span className="text-xs font-mono text-slate-400">dashboard.exe</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm text-slate-600">
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-primary" /> 10+ Projects Delivered
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-primary" /> Fast Delivery
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-primary" /> 98% Client Satisfaction
+              </span>
+            </div>
+
+            {/* Compact Capability Highlights */}
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-4 max-w-2xl mx-auto">
+              <div className="rounded-2xl bg-white/90 border border-slate-200/90 px-3 py-3 sm:p-4 shadow-sm">
+                <div className="font-display font-bold text-xs sm:text-sm text-slate-900">
+                  Web &amp; SaaS
                 </div>
-
-                <div className="mt-6 flex items-center justify-between rounded-2xl bg-slate-50 border border-slate-200 p-5">
-                  <div>
-                    <p className="text-xs uppercase tracking-widest text-slate-500">Project ROI</p>
-                    <p className="font-display font-black text-3xl text-slate-900 mt-1">+240.5%</p>
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold tracking-wider">
-                    BOOST
-                  </span>
-                </div>
-
-                <div className="mt-5 rounded-2xl bg-slate-950 text-slate-100 border border-slate-800 p-4 sm:p-5 font-mono text-[11px] sm:text-sm leading-relaxed overflow-x-auto">
-                  <div>
-                    <span className="text-purple-400">export function</span>{' '}
-                    <span className="text-sky-400">scale</span>() {'{'}
-                  </div>
-                  <div className="pl-4">
-                    <span className="text-purple-400">const</span> metrics ={' '}
-                    <span className="text-purple-400">await</span> get();
-                  </div>
-                  <div className="pl-4">
-                    <span className="text-purple-400">if</span> (metrics.load &gt;{' '}
-                    <span className="text-amber-400">0.8</span>) {'{'}
-                  </div>
-                  <div className="pl-8 text-emerald-400">deployNode(Region.GLOBAL);</div>
-                  <div className="pl-4">{'}'}</div>
-                  <div>{'}'}</div>
+                <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                  95+ Lighthouse
                 </div>
               </div>
-            </motion.div>
-          </div>
+              <div className="rounded-2xl bg-white/90 border border-slate-200/90 px-3 py-3 sm:p-4 shadow-sm">
+                <div className="font-display font-bold text-xs sm:text-sm text-slate-900">
+                  Mobile Apps
+                </div>
+                <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                  iOS &amp; Android
+                </div>
+              </div>
+              <div className="rounded-2xl bg-white/90 border border-slate-200/90 px-3 py-3 sm:p-4 shadow-sm">
+                <div className="font-display font-bold text-xs sm:text-sm text-slate-900">
+                  AI Systems
+                </div>
+                <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                  Smart Automation
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
