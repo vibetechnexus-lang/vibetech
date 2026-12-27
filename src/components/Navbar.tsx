@@ -1,0 +1,198 @@
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Zap, ChevronDown, Phone, Menu, X } from 'lucide-react';
+import { NAV_SERVICES } from '../data/siteData';
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setDropdownOpen(false);
+  }, [location.pathname]);
+
+  const isActive = (path: string) =>
+    path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+
+  return (
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled ? 'bg-black/85 backdrop-blur-xl border-b border-white/10 py-1' : 'bg-transparent py-2'
+      }`}
+    >
+      <div className="container-custom">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2 group">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+              <Zap className="w-5 h-5 text-white fill-white/20" />
+            </div>
+            <span className="font-display font-extrabold text-2xl tracking-tight text-white">
+              Vibe<span className="text-primary">Tech</span>
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-8">
+            <Link
+              to="/"
+              className={`text-sm font-medium transition-colors ${
+                isActive('/') ? 'text-white' : 'text-white/70 hover:text-white'
+              }`}
+            >
+              Home
+            </Link>
+            <Link
+              to="/about"
+              className={`text-sm font-medium transition-colors ${
+                isActive('/about') ? 'text-white' : 'text-white/70 hover:text-white'
+              }`}
+            >
+              About
+            </Link>
+
+            {/* Services Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setDropdownOpen(true)}
+              onMouseLeave={() => setDropdownOpen(false)}
+            >
+              <Link
+                to="/services"
+                className={`flex items-center gap-1 text-sm font-medium transition-colors py-2 ${
+                  isActive('/services') ? 'text-white' : 'text-white/70 hover:text-white'
+                }`}
+              >
+                Services
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-300 ${
+                    dropdownOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </Link>
+
+              {dropdownOpen && (
+                <div className="absolute top-full left-0 pt-2 w-64">
+                  <div className="rounded-2xl bg-black/95 backdrop-blur-2xl border border-white/10 p-2 shadow-2xl">
+                    {NAV_SERVICES.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className="block px-4 py-2.5 rounded-xl text-sm text-white/75 hover:text-white hover:bg-white/10 transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <Link
+              to="/portfolio"
+              className={`text-sm font-medium transition-colors ${
+                isActive('/portfolio') ? 'text-white' : 'text-white/70 hover:text-white'
+              }`}
+            >
+              Portfolio
+            </Link>
+            <Link
+              to="/estimate"
+              className={`text-sm font-medium transition-colors ${
+                isActive('/estimate') ? 'text-white' : 'text-white/70 hover:text-white'
+              }`}
+            >
+              Estimate
+            </Link>
+            <Link
+              to="/contact"
+              className={`text-sm font-medium transition-colors ${
+                isActive('/contact') ? 'text-white' : 'text-white/70 hover:text-white'
+              }`}
+            >
+              Contact
+            </Link>
+          </div>
+
+          {/* Right CTA */}
+          <div className="hidden lg:flex items-center gap-5">
+            <a
+              href="tel:+917977467739"
+              className="flex items-center gap-2 text-sm text-white/75 hover:text-white transition-colors"
+            >
+              <Phone className="w-4 h-4 text-primary" />
+              <span>+91 7977467739</span>
+            </a>
+            <Link to="/contact" className="btn-primary text-sm !py-2.5 !px-6">
+              Book Free Call
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden p-2 rounded-xl border border-white/10 text-white hover:bg-white/5"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-black/95 backdrop-blur-2xl border-t border-white/10 px-6 py-6 space-y-4">
+          <Link to="/" className="block text-base font-medium text-white/80 hover:text-white">
+            Home
+          </Link>
+          <Link to="/about" className="block text-base font-medium text-white/80 hover:text-white">
+            About
+          </Link>
+          <div className="space-y-2">
+            <Link to="/services" className="block text-base font-medium text-white/80 hover:text-white">
+              Services
+            </Link>
+            <div className="pl-4 space-y-2 border-l border-white/10">
+              {NAV_SERVICES.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="block text-sm text-white/60 hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <Link to="/portfolio" className="block text-base font-medium text-white/80 hover:text-white">
+            Portfolio
+          </Link>
+          <Link to="/estimate" className="block text-base font-medium text-white/80 hover:text-white">
+            Estimate
+          </Link>
+          <Link to="/contact" className="block text-base font-medium text-white/80 hover:text-white">
+            Contact
+          </Link>
+          <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
+            <a href="tel:+917977467739" className="flex items-center gap-2 text-sm text-white/80">
+              <Phone className="w-4 h-4 text-primary" /> +91 7977467739
+            </a>
+            <Link to="/contact" className="btn-primary text-center">
+              Book Free Call
+            </Link>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+}
