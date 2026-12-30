@@ -10,6 +10,7 @@ import Portfolio from './pages/Portfolio';
 import Estimate from './pages/Estimate';
 import Contact from './pages/Contact';
 import { Privacy, Terms } from './pages/Legal';
+import BrandwittyTest from './pages/BrandwittyTest';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -36,6 +37,7 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/brandwitty-preview" element={<BrandwittyTest />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
